@@ -1,36 +1,116 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# 📝 Notes Management App
 
-## Getting Started
+## 📌 Project Overview
 
-First, run the development server:
+A simple Notes Management application built using **React (Next.js)** that allows users to **create, view, and delete notes**.
+
+The project focuses on:
+
+- Clean component architecture
+- Predictable and scalable state management
+- Thoughtful handling of all UI states (loading, empty, error)
+
+This is a **frontend-only application**, with all data managed entirely in React state.
+
+---
+
+## 🛠 Tech Stack
+
+- **Framework:** Next.js (Client-Side Rendering)
+- **Language:** TypeScript
+- **Styling:** Tailwind CSS
+- **UI Components:** shadcn/ui (used minimally)
+- **State Management:** React Hooks (`useState`, `useEffect`)
+
+---
+
+## ▶️ How to Run the Project
+
+### Prerequisites
+
+- Node.js **v18 or above**
+
+### Installation
 
 ```bash
+npm install
+
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+Open the app in your browser at:
+ http://localhost:3000
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Component Breakdown
+App (page.tsx)
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Root container of the application
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Holds global state (notes, loading)
 
-## Learn More
+Manages data flow between components
 
-To learn more about Next.js, take a look at the following resources:
+Controls conditional rendering for:
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Loading state
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+Empty state
 
-## Deploy on Vercel
+Notes list
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+### NoteForm
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Handles creation of new notes
+
+Validates required Title field
+
+Shows inline error messages
+
+Disables submit button when input is invalid
+
+Clears form after successful submission
+
+### NoteList
+
+Renders the list of all notes
+
+Responsible only for iterating and rendering NoteItem components
+
+### NoteItem
+
+Displays individual note details (title and description)
+
+Provides delete functionality
+
+Responsive layout for mobile and desktop devices
+
+### Loader
+
+Displays a loading message on initial app load
+
+Simulates an API call using setTimeout
+
+### EmptyState
+
+Displays a friendly message when no notes exist
+
+Encourages users to add their first note
+
+## State Management Explanation
+
+All application state is lifted to the root component (page.tsx)
+
+useState manages notes data and loading status
+
+useEffect simulates an initial API loading delay
+
+Data flows unidirectionally from parent to child via props
+
+No duplicated or unnecessary state across components
+
+This ensures:
+
+Predictable updates
+
+Clean data flow
+
+Easy scalability
